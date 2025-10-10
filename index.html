@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto de Visão Sistêmica de Negócios - Nike Inc.</title>
+    <!-- Tailwind CSS para um design rápido e moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts para uma tipografia elegante -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos personalizados para tela e PDF */
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        /* Configurações específicas e otimizadas para PDF */
+        @media print {
+            /* Força preservação de cores e backgrounds */
+            * {
+                -webkit-print-color-adjust: exact !important;
+                color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            
+            /* Remove elementos desnecessários */
+            .no-print {
+                display: none !important;
+            }
+            
+            /* RESET COMPLETO PARA PDF - Remove todas as faixas brancas */
+            html, body {
+                margin: 0 !important;
+                padding: 0 !important;
+                background: white !important;
+                font-size: 11px !important;
+                width: 210mm !important;
+                height: auto !important;
+                box-sizing: border-box !important;
+            }
+            
+            /* Container principal - SEM FAIXAS BRANCAS */
+            .max-w-4xl {
+                max-width: 100% !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 15mm 20mm !important;
+                background: white !important;
+                box-sizing: border-box !important;
+            }
+            
+            /* REMOVE TODOS OS BACKGROUNDS E SOMBRAS QUE CAUSAM FAIXAS */
+            .bg-gray-50, .bg-blue-50, .bg-green-50, .bg-gray-100 {
+                background: transparent !important;
+                background-color: transparent !important;
+                box-shadow: none !important;
+                border: 1px solid #ddd !important;
+            }
+            
+            /* Quebras de página */
+            .page-break {
+                page-break-before: always !important;
+                margin-top: 0 !important;
+                padding-top: 20px !important;
+            }
+            
+            .avoid-break {
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+            
+            /* CARDS DE SEÇÃO - REMOVE TODAS AS FAIXAS BRANCAS */
+            .section-card {
+                border: none !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+                margin: 0 0 25px 0 !important;
+                background: transparent !important;
+                background-color: transparent !important;
+                border-radius: 0 !important;
+                transform: none !important;
+            }
+            
+            /* CABEÇALHO LIMPO */
+            header {
+                margin-bottom: 35px !important;
+                text-align: center !important;
+                page-break-after: avoid !important;
+                width: 100% !important;
+                display: block !important;
+                background: transparent !important;
+                padding: 0 !important;
+            }
+            
+            header img {
+                height: 50px !important;
+                width: auto !important;
+                margin: 0 auto 20px auto !important;
+                display: block !important;
+                text-align: center !important;
+                background: transparent !important;
+            }
+            
+            header p {
+                text-align: center !important;
+                margin: 8px auto !important;
+                width: 100% !important;
+                display: block !important;
+                background: transparent !important;
+                padding: 0 !important;
+            }
+            
+            /* TÍTULO PRINCIPAL CORRIGIDO - SEM GRADIENTE NO PDF */
+            header h1 {
+                font-size: 32px !important;
+                line-height: 1.2 !important;
+                margin: 15px auto !important;
+                color: #111 !important; /* Cor sólida para PDF */
+                font-weight: 900 !important;
+                page-break-after: avoid !important;
+                text-align: center !important;
+                width: 100% !important;
+                display: block !important;
+                background: transparent !important;
+                padding: 0 !important;
+                /* REMOVE O GRADIENTE PARA PDF */
+                background: none !important;
+                -webkit-background-clip: unset !important;
+                -webkit-text-fill-color: #111 !important;
+                text-fill-color: #111 !important;
+            }
+            
+            /* Remove classe de gradiente no PDF */
+            .title-gradient {
+                background: none !important;
+                -webkit-background-clip: unset !important;
+                -webkit-text-fill-color: #111 !important;
+                color: #111 !important;
+            }
+            
+            header h2 {
+                font-size: 22px !important;
+                color: #333 !important;
+                margin: 10px auto 20px auto !important;
+                page-break-after: avoid !important;
+                font-weight: 700 !important;
+                text-align: center !important;
+                width: 100% !important;
+                display: block !important;
+                border-bottom: none !important;
+                background: transparent !important;
+                padding: 0 !important;
+            }
+            
+            /* Seção de membros centralizada - SEM FAIXAS */
+            header .border-t {
+                border-top: 1px solid #ccc !important;
+                margin: 20px auto 0 auto !important;
+                padding-top: 15px !important;
+                text-align: center !important;
+                width: 70% !important;
+                display: block !important;
+                background: transparent !important;
+            }
+            
+            header .border-t p {
+                text-align: center !important;
+                margin: 4px auto !important;
+                display: block !important;
+                background: transparent !important;
+                padding: 0 !important;
+            }
+            
+            /* Hierarquia de títulos das seções - LIMPA */
+            main h2 {
+                font-size: 20px !important;
+                color: #222 !important;
+                margin: 25px 0 15px 0 !important;
+                border-bottom: 2px solid #ddd !important;
+                padding: 0 0 8px 0 !important;
+                page-break-after: avoid !important;
+                font-weight: 700 !important;
+                text-align: left !important;
+                background: transparent !important;
+            }
+            
+            h3 {
+                font-size: 16px !important;
+                color: #333 !important;
+                margin: 20px 0 10px 0 !important;
+                page-break-after: avoid !important;
+                font-weight: 600 !important;
+                background: transparent !important;
+                padding: 0 !important;
+            }
+            
+            h4 {
+                font-size: 14px !important;
+                color: #444 !important;
+                margin: 12px 0 6px 0 !important;
+                page-break-after: avoid !important;
+                font-weight: 600 !important;
+                background: transparent !important;
+                padding: 0 !important;
+            }
+            
+            /* IMAGENS LIMPAS - SEM FAIXAS */
+            img {
+                max-width: 100% !important;
+                height: auto !important;
+                margin: 12px auto 15px auto !important;
+                display: block !important;
+                page-break-inside: avoid !important;
+                page-break-before: avoid !important;
+                page-break-after: avoid !important;
+                break-inside: avoid !important;
+                border-radius: 6px !important;
+                border: 1px solid #ddd !important;
+                box-sizing: border-box !important;
+                background: transparent !important;
+                padding: 0 !important;
+            }
+            
+            /* Parágrafos limpos */
+            p {
+                margin: 8px 0 12px 0 !important;
+                line-height: 1.4 !important;
+                text-align: justify !important;
+                text-justify: inter-word !important;
+                orphans: 3 !important;
+                widows: 3 !important;
+                font-size: 11px !important;
+                color: #333 !important;
+                background: transparent !important;
+                padding: 0 !important;
+            }
+            
+            /* Listas limpas */
+            ul {
+                margin: 10px 0 15px 0 !important;
+                padding: 0 0 0 20px !important;
+                page-break-inside: avoid !important;
+                background: transparent !important;
+                list-style: disc !important;
+                list-style-position: outside !important;
+            }
+            
+            li {
+                margin: 4px 0 !important;
+                line-height: 1.3 !important;
+                font-size: 10px !important;
+                text-align: justify !important;
+                background: transparent !important;
+                padding: 0 !important;
+            }
+            
+            /* Grid adaptado para PDF */
+            .grid {
+                display: block !important;
+                background: transparent !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            
+            .grid > div {
+                margin-bottom: 15px !important;
+                page-break-inside: avoid !important;
+                background: transparent !important;
+                padding: 0 !important;
+            }
+            
+            /* CARDS LIMPOS - SEM BACKGROUNDS PROBLEMÁTICOS */
+            .card-clean {
+                border: 1px solid #ccc !important;
+                padding: 12px !important;
+                margin: 8px 0 !important;
+                border-radius: 4px !important;
+                page-break-inside: avoid !important;
+                background: white !important;
+                background-color: white !important;
+            }
+            
+            /* Cores de texto em cards */
+            .text-blue-800 {
+                color: #1e40af !important;
+            }
+            
+            .text-green-800 {
+                color: #166534 !important;
+            }
+            
+            .text-gray-600, .text-gray-700 {
+                color: #4b5563 !important;
+            }
+            
+            /* Texto em itálico mantido */
+            .italic {
+                font-style: italic !important;
+            }
+            
+            /* Negrito preservado */
+            strong, .font-bold {
+                font-weight: 700 !important;
+            }
+            
+            /* RODAPÉ CENTRALIZADO FORÇADO */
+            footer {
+                margin-top: 30px !important;
+                padding-top: 15px !important;
+                border-top: 1px solid #ccc !important;
+                text-align: center !important;
+                font-size: 9px !important;
+                color: #666 !important;
+                page-break-inside: avoid !important;
+                width: 100% !important;
+                display: block !important;
+                background: transparent !important;
+                /* FORÇA CENTRALIZAÇÃO DO RODAPÉ */
+                margin-left: auto !important;
+                margin-right: auto !important;
+            }
+            
+            footer p {
+                text-align: center !important;
+                margin: 0 auto !important;
+                display: block !important;
+                width: 100% !important;
+                /* FORÇA CENTRALIZAÇÃO DO TEXTO DO RODAPÉ */
+                text-align: center !important;
+                background: transparent !important;
+                padding: 0 !important;
+            }
+            
+            /* Espaçamentos entre elementos */
+            .space-y-4 > * + * {
+                margin-top: 10px !important;
+            }
+            
+            /* Classe para textos menores em cards */
+            .text-sm {
+                font-size: 9px !important;
+                line-height: 1.3 !important;
+            }
+            
+            /* Bordas limpas */
+            .border-t {
+                border-top: 1px solid #ccc !important;
+            }
+            
+            .border-b {
+                border-bottom: 1px solid #ccc !important;
+            }
+
+            /* FORÇA ALINHAMENTO CENTRAL EM TODOS OS ELEMENTOS text-center */
+            .text-center {
+                text-align: center !important;
+                margin-left: auto !important;
+                margin-right: auto !important;
+            }
+            
+            /* SEÇÕES LIMPAS - SEM FAIXAS BRANCAS */
+            .section-with-image {
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+                margin: 0 0 25px 0 !important;
+                background: transparent !important;
+                padding: 0 !important;
+            }
+            
+            .image-section {
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+                margin: 15px 0 !important;
+                background: transparent !important;
+                padding: 0 !important;
+            }
+        }
+        
+        /* Efeito de gradiente no título - apenas para tela */
+        .title-gradient {
+            background: -webkit-linear-gradient(45deg, #333, #111);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Estilos para visualização em tela */
+        .section-card {
+            background-color: white;
+            border-radius: 1rem;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s ease-in-out;
+        }
+        
+        .section-card:hover {
+             transform: translateY(-5px);
+             box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Botão de Impressão Flutuante -->
+    <button onclick="window.print()" class="no-print fixed bottom-8 right-8 bg-black text-white p-4 rounded-full shadow-lg hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black transition-transform transform hover:scale-110">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+        </svg>
+    </button>
+
+    <div class="max-w-4xl mx-auto p-4 sm:p-8 md:p-12">
+
+        <!-- Capa do Projeto -->
+        <header class="text-center mb-16 avoid-break">
+            <img src="https://placehold.co/150x80/000000/FFFFFF?text=NIKE" alt="Logo da Nike" class="mx-auto mb-8 h-20 object-contain">
+            <p class="text-lg text-gray-500 font-semibold">Análise e Desenvolvimento de Sistemas - 6º Semestre</p>
+            <h1 class="text-5xl md:text-6xl font-black my-4 title-gradient">Visão Sistêmica de Negócios</h1>
+            <h2 class="text-3xl font-bold text-gray-800">Análise da Empresa: Nike, Inc.</h2>
+            <div class="mt-8 border-t pt-6">
+                <p class="font-semibold text-lg">Membros do Grupo:</p>
+                <p class="text-gray-600">David Vasconcelos Torquato</p>
+                <p class="text-gray-600">Kaio Gomes do Nascimento Araújo</p>
+                <p class="text-gray-600">Wesley Aparecido Silva Paz</p>
+            </div>
+        </header>
+
+        <main>
+            <!-- Seção: Perfil da Empresa -->
+            <section id="perfil" class="section-card">
+                <h2 class="text-3xl font-bold border-b pb-4 mb-6">Perfil da Empresa</h2>
+                
+                <!-- Histórico com proteção total para imagem -->
+                <div class="section-with-image avoid-break">
+                    <h3 class="text-2xl font-semibold mb-3">Histórico</h3>
+                    <div class="image-section">
+                        <img src="img1.jpg" alt="Ilustração representando a história da Nike" class="rounded-lg mb-4 w-full h-auto object-cover">
+                    </div>
+                    <p class="text-gray-700 leading-relaxed">
+                        A Nike foi fundada originalmente em 25 de janeiro de 1964 como <strong>Blue Ribbon Sports</strong> por Phil Knight e Bill Bowerman. Phil Knight era um ex-atleta de corrida de média distância da Universidade de Oregon, enquanto Bill Bowerman era seu treinador. A empresa inicialmente operava como distribuidora de tênis da marca japonesa Onitsuka Tiger (atual ASICS) no mercado americano. Em 30 de maio de 1971, a empresa foi oficialmente renomeada para Nike, Inc., inspirada na deusa grega da vitória. A expansão internacional da Nike teve início em 1978, quando a empresa começou suas operações na América do Sul e Europa. No Brasil, a Nike chegou em 1988, com o lançamento do famoso slogan "Just Do It". Contudo, a primeira loja própria da marca no Brasil foi inaugurada apenas em 13 de novembro de 2008, localizada na Praça dos Omaguás, em Pinheiros, São Paulo.
+                    </p>
+                </div>
+
+                <!-- Produtos com proteção total para imagem -->
+                <div class="section-with-image avoid-break mt-8">
+                    <h3 class="text-2xl font-semibold mb-3">Principais Produtos e Marcas</h3>
+                    <div class="image-section">
+                        <img src="img2.jpg" alt="Colagem com os principais produtos da Nike como Air Jordan e Air Max" class="rounded-lg mb-4 w-full h-auto object-cover">
+                    </div>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        A Nike é reconhecida mundialmente por suas inovações tecnológicas em calçados esportivos, incluindo linhas icônicas como Air Max, Air Force 1 e Air Jordan. A empresa também produz vestuário esportivo, equipamentos e acessórios, sempre priorizando tecnologia de ponta para maximizar conforto e performance atlética.
+                    </p>
+                    <ul class="list-disc list-inside avoid-break">
+                        <li><strong>Jordan:</strong> Linha icônica de basquete e lifestyle, lançada em parceria com Michael Jordan em 1984.</li>
+                        <li><strong>Nike Golf:</strong> Equipamentos e vestuário especializados para golfe.</li>
+                        <li><strong>Nike Pro:</strong> Roupas de alta performance para atletas profissionais.</li>
+                        <li><strong>Converse:</strong> Subsidiária adquirida em 2004, focada em calçados casuais e lifestyle.</li>
+                    </ul>
+                </div>
+
+                 <div class="grid md:grid-cols-2 gap-8 mt-8 avoid-break">
+                    <div>
+                        <h3 class="text-2xl font-semibold mb-3">Missão</h3>
+                        <p class="text-gray-700 leading-relaxed italic">"Trazer inspiração e inovação para cada atleta no mundo. *Se você tem um corpo, você é um atleta."</p>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-semibold mb-3">Visão</h3>
+                        <p class="text-gray-700 leading-relaxed">"Fazer tudo o que for possível para expandir o potencial humano."</p>
+                    </div>
+                </div>
+
+                <div class="mt-8 avoid-break">
+                    <h3 class="text-2xl font-semibold mb-3">Propósito</h3>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        O propósito da Nike é <strong>"unir o mundo através do esporte para criar um planeta saudável, comunidades ativas e um campo de jogo igualitário para todos."</strong>
+                    </p>
+                </div>
+
+                <!-- Sustentabilidade com proteção total para imagem -->
+                <div class="section-with-image avoid-break mt-8">
+                    <h3 class="text-2xl font-semibold mb-3">Compromissos de Sustentabilidade e Impacto Social</h3>
+                    <div class="image-section">
+                        <img src="img3.jpg" alt="Imagem representando a iniciativa de sustentabilidade Move to Zero" class="rounded-lg mb-4 w-full h-auto object-cover">
+                    </div>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        A Nike implementou duas grandes iniciativas que demonstram seu compromisso com sustentabilidade e impacto social:
+                    </p>
+                    <div class="space-y-4">
+                        <div class="card-clean avoid-break">
+                            <h4 class="font-bold text-lg text-blue-800">Move to Zero</h4>
+                            <p class="text-gray-700 text-sm">Lançada em 2019, esta iniciativa visa alcançar zero emissões de carbono e zero desperdício até 2050. A Nike estabeleceu metas científicas ambiciosas: reduzir emissões Scope 1 e 2 em 65% e Scope 3 em 30% até 2030. A empresa já reduziu 73% das emissões Scope 1 e 2, superando sua meta inicial.</p>
+                        </div>
+                        <div class="card-clean avoid-break">
+                            <h4 class="font-bold text-lg text-green-800">Made to Play</h4>
+                            <p class="text-gray-700 text-sm">Compromisso social focado em quebrar barreiras para que crianças e jovens tenham acesso ao esporte. A iniciativa busca 50% de participação feminina em seus programas parceiros e já transformou a vida de mais de 15 milhões de crianças, treinando quase 100.000 treinadores globalmente.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seção: Fatores Críticos de Sucesso -->
+            <section id="fcs" class="section-card page-break">
+                <h2 class="text-3xl font-bold border-b pb-4 mb-6">Fatores Críticos de Sucesso (FCS)</h2>
+                
+                <!-- FCS com proteção total para imagem -->
+                <div class="section-with-image avoid-break">
+                    <div class="image-section">
+                        <img src="img4.jpg" alt="Produtos Nike representando os fatores de sucesso" class="rounded-lg mb-6 w-full h-auto object-cover">
+                    </div>
+                    <p class="text-gray-700 leading-relaxed mb-6">
+                        Os Fatores Críticos de Sucesso da Nike representam os elementos fundamentais que determinam sua liderança global no mercado esportivo. Estes fatores são pilares estratégicos que sustentam o crescimento contínuo e a inovação da empresa.
+                    </p>
+                </div>
+                
+                <div class="space-y-4">
+                    <div class="card-clean avoid-break">
+                        <h4 class="font-bold text-lg">Inovação Tecnológica Contínua</h4>
+                        <p class="text-gray-600">Desenvolvimento constante de tecnologias revolucionárias como Nike Air (1979), Flyknit, Dri-FIT e React, que aprimoram significativamente a performance atlética e estabelecem novos padrões na indústria.</p>
+                    </div>
+                    <div class="card-clean avoid-break">
+                        <h4 class="font-bold text-lg">Marketing Esportivo e Construção de Marca</h4>
+                        <p class="text-gray-600">Estratégia de patrocínio de atletas de elite (Michael Jordan desde 1984, LeBron James, Serena Williams, Colin Kaepernick) e presença em grandes eventos esportivos, construindo narrativas inspiradoras através do icônico slogan "Just Do It" (lançado em 1988).</p>
+                    </div>
+                    <div class="card-clean avoid-break">
+                        <h4 class="font-bold text-lg">Gestão Eficiente da Cadeia de Suprimentos Global</h4>
+                        <p class="text-gray-600">Rede otimizada com centenas de fábricas parceiras, principalmente na Ásia, com 99,7% dos resíduos de fabricação desviados de aterros sanitários, mantendo alta qualidade enquanto otimiza custos operacionais.</p>
+                    </div>
+                    <div class="card-clean avoid-break">
+                        <h4 class="font-bold text-lg">Transformação Digital e Direct-to-Consumer (DTC)</h4>
+                        <p class="text-gray-600">Investimento estratégico em plataformas digitais como Nike App e SNKRS, e-commerce robusto, e experiências personalizadas que fortalecem o relacionamento direto com consumidores e aumentam a margem de lucro.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Rodapé Centralizado -->
+        <footer class="text-center mt-16 pt-8 border-t avoid-break">
+            <p class="text-gray-500">Projeto de Visão Sistêmica de Negócios | 2025</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
